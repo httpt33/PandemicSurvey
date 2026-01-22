@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandemic Impact Survey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Survey Header -->
+        <div class="header">
+            <h1>Pandemic Impact Survey</h1>
+            <p class="subtitle">Please rate each statement on a scale of 1 to 5, where:</p>
+            <div class="scale-info">
+                <span><strong>1</strong> = Strongly Disagree</span>
+                <span><strong>3</strong> = Neutral</span>
+                <span><strong>5</strong> = Strongly Agree</span>
+            </div>
+        </div>
+
+        <!-- Survey Form -->
+        <div id="surveyContainer"></div>
+
+        <!-- Submit Button -->
+        <div class="submit-container">
+            <button id="submitBtn" class="submit-btn">Submit Survey</button>
+        </div>
+
+        <!-- Results Section (Hidden Initially) -->
+        <div id="resultsContainer" class="results-container" style="display: none;">
+            <h2>Survey Results</h2>
+            <p class="results-text">Thank you for completing the survey. Here are your category averages:</p>
+            <div id="resultsContent"></div>
+            <button id="resetBtn" class="reset-btn">Take Survey Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
