@@ -8,31 +8,58 @@
 </head>
 <body>
     <div class="container">
-        <!-- Survey Header -->
-        <div class="header">
-            <h1>Pandemic Impact Survey</h1>
-            <p class="subtitle">Please rate each statement on a scale of 1 to 5, where:</p>
-            <div class="scale-info">
-                <span><strong>1</strong> = Strongly Disagree</span>
-                <span><strong>3</strong> = Neutral</span>
-                <span><strong>5</strong> = Strongly Agree</span>
+        <!-- Demographics Page -->
+        <div id="demographicsPage" class="page-section">
+            <div class="demographics-container">
+                <h1>Pandemic Impact Survey</h1>
+                <p class="intro-text">Before we begin, please tell us a bit about yourself</p>
+                
+                <!-- Age Group Selection -->
+                <div class="demographic-section">
+                    <label class="demographic-label">Select your age group:</label>
+                    <div id="ageGroupButtons" class="demographic-buttons"></div>
+                </div>
+
+                <!-- Gender Selection -->
+                <div class="demographic-section">
+                    <label class="demographic-label">Select your gender:</label>
+                    <div id="genderButtons" class="demographic-buttons"></div>
+                </div>
+
+                <button id="continueBtn" class="continue-btn">Continue to Survey</button>
             </div>
         </div>
 
-        <!-- Survey Form -->
-        <div id="surveyContainer"></div>
+        <!-- Survey Page -->
+        <div id="surveyPage" class="page-section" style="display: none;">
+            <!-- Survey Header -->
+            <div class="header">
+                <h1>Pandemic Impact Survey</h1>
+                <p class="subtitle">Please rate each statement on a scale of 1 to 5, where:</p>
+                <div class="scale-info">
+                    <span><strong>1</strong> = Strongly Disagree</span>
+                    <span><strong>3</strong> = Neutral</span>
+                    <span><strong>5</strong> = Strongly Agree</span>
+                </div>
+            </div>
 
-        <!-- Submit Button -->
-        <div class="submit-container">
-            <button id="submitBtn" class="submit-btn">Submit Survey</button>
+            <!-- Survey Form -->
+            <div id="surveyContainer"></div>
+
+            <!-- Submit Button -->
+            <div class="submit-container">
+                <button id="submitBtn" class="submit-btn">Submit Survey</button>
+            </div>
         </div>
 
-        <!-- Results Section (Hidden Initially) -->
-        <div id="resultsContainer" class="results-container" style="display: none;">
-            <h2>Survey Results</h2>
-            <p class="results-text">Thank you for completing the survey. Here are your category averages:</p>
-            <div id="resultsContent"></div>
-            <button id="resetBtn" class="reset-btn">Take Survey Again</button>
+        <!-- Results Section -->
+        <div id="resultsPage" class="page-section" style="display: none;">
+            <div class="results-container">
+                <h2>Survey Results</h2>
+                <p class="results-text">Thank you for completing the survey. Here are your results:</p>
+                <div id="resultsContent"></div>
+                <button id="resetBtn" class="reset-btn">Take Survey Again</button>
+            </div>
         </div>
     </div>
 

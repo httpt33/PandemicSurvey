@@ -1,3 +1,20 @@
+// Demographics data
+const ageGroups = [
+    "Under 18",
+    "18-24",
+    "25-34",
+    "35-44",
+    "45-54",
+    "55-64",
+    "65 or older"
+];
+
+const genderOptions = [
+    "Male",
+    "Female",
+    "Prefer not to say"
+];
+
 // Survey data
 const surveyData = [
     {
@@ -47,8 +64,76 @@ const surveyData = [
     }
 ];
 
-// Store responses
+// Store responses and demographics
 let responses = {};
+let demographics = {
+    ageGroup: '',
+    gender: ''
+};
+
+// Initialize demographics page
+function initDemographics() {
+    const ageGroupContainer = document.getElementById('ageGroupButtons');
+    const genderContainer = document.getElementById('genderButtons');
+
+    // Create age group buttons
+    ageGroups.forEach(age => {
+        const button = document.createElement('button');
+        button.className = 'demographic-btn';
+        button.textContent = age;
+        button.dataset.value = age;
+        button.addEventListener('click', () => selectAgeGroup(age));
+        ageGroupContainer.appendChild(button);
+    });
+
+    // Create gender buttons
+    genderOptions.forEach(gender => {
+        const button = document.createElement('button');
+        button.className = 'demographic-btn';
+        button.textContent = gender;
+        button.dataset.value = gender;
+        button.addEventListener('click', () => selectGender(gender));
+        genderContainer.appendChild(button);
+    });
+}
+
+// Select age group
+function selectAgeGroup(age) {
+    demographics.ageGroup = age;
+    const buttons = document.querySelectorAll('#ageGroupButtons .demographic-btn');
+    buttons.forEach(btn => {
+        if (btn.dataset.value === age) {
+            btn.classList.add('selected');
+        } else {
+            btn.classList.remove('selected');
+        }
+    });
+}
+
+// Select gender
+function selectGender(gender) {
+    demographics.gender = gender;
+    const buttons = document.querySelectorAll('#genderButtons .demographic-btn');
+    buttons.forEach(btn => {
+        if (btn.dataset.value === gender) {
+            btn.classList.add('selected');
+        } else {
+            btn.classList.remove('selected');
+        }
+    });
+}
+
+// Continue to survey
+function continueToSurvey(){
+    if (!demographics.ageGroup || !demographics.gender) {
+        alert('Please select both age group and gender to continue.');
+        return;
+    }
+    
+    document.getElementById('demographicsPage').style.display = 'none';
+    document.getElementById('surveyPage').style.display = 'block';
+    initSurvey();
+}
 
 // Initialize survey
 function initSurvey() {
@@ -222,7 +307,7 @@ function downloadCSV(overallScore, impactLevel) {
     const timestamp = new Date().toISOString();
     
     // Create CSV header
-    let csvContent = "Timestamp,Overall_Score,Impact_Level,Category,Question_Number,Question,Response,Category_Average\n";
+    let csvContent = "Timestamp,Age_Group,Gender,Overall_Score,Impact_Level,Category,Question_Number,Question,Response,Category_Average\n";
     
     // Add data rows
     surveyData.forEach((category, catIndex) => {
@@ -233,7 +318,7 @@ function downloadCSV(overallScore, impactLevel) {
             const response = responses[key] || '';
             const escapedQuestion = question.replace(/"/g, '""');
             
-            csvContent += `"${timestamp}",${overallScore},"${impactLevel}","${category.title}",${qIndex + 1},"${escapedQuestion}",${response},${categoryAvg}\n`;
+            csvContent += `"${timestamp}","${demographics.ageGroup}","${demographics.gender}",${overallScore},"${impactLevel}","${category.title}",${qIndex + 1},"${escapedQuestion}",${response},${categoryAvg}\n`;
         });
     });
     
@@ -335,10 +420,8 @@ function displayResults() {
     });
 
     // Hide survey, show results
-    document.getElementById('surveyContainer').style.display = 'none';
-    document.querySelector('.submit-container').style.display = 'none';
-    document.querySelector('.header').style.display = 'none';
-    document.getElementById('resultsContainer').style.display = 'block';
+    document.getElementById('surveyPage').style.display = 'none';
+    document.getElementById('resultsPage').style.display = 'block';
 }
 
 // Handle submit
@@ -355,6 +438,7 @@ function handleSubmit() {
     const impact = getImpactLevel(overallScore);
 
     console.log('Survey Responses:', responses);
+    console.log('Demographics:', demographics);
     console.log('Overall Score:', overallScore);
     console.log('Impact Level:', impact.level);
     
@@ -368,16 +452,24 @@ function handleSubmit() {
 // Handle reset
 function handleReset() {
     responses = {};
-    document.getElementById('surveyContainer').style.display = 'block';
-    document.querySelector('.submit-container').style.display = 'block';
-    document.quersySelector('.header').style.display = 'block';
-    document.getElementById('resultsContainer').style.display = 'none';
-    initSurvey();
+    demographics = {
+        ageGroup: '',
+        gender: ''
+    };
+    
+    document.getElementById('resultsPage').style.display = 'none';
+    document.getElementById('demographicsPage').style.display = 'block';
+    
+    // Clear selections
+    document.querySelectorAll('.demographic-btn').forEach(btn => {
+        btn.classList.remove('selected');
+    });
 }
 
 // Event listeners
+document.getElementById('continueBtn').addEventListener('click', continueToSurvey);
 document.getElementById('submitBtn').addEventListener('click', handleSubmit);
 document.getElementById('resetBtn').addEventListener('click', handleReset);
 
 // Initialize on page load
-initSurvey();
+initDemographics();

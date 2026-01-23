@@ -16,6 +16,93 @@ body {
     margin: 0 auto;
 }
 
+/* Demographics Page Styles */
+.demographics-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    padding: 50px 40px;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.demographics-container h1 {
+    color: #312e81;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.intro-text {
+    color: #6b7280;
+    font-size: 1.1rem;
+    margin-bottom: 50px;
+}
+
+.demographic-section {
+    margin-bottom: 40px;
+    text-align: left;
+}
+
+.demographic-label {
+    display: block;
+    color: #374151;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.demographic-buttons {
+    display: grid;
+    gap: 10px;
+}
+
+.demographic-btn {
+    padding: 15px 20px;
+    border: 2px solid #d1d5db;
+    background: white;
+    color: #374151;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.demographic-btn:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+}
+
+.demographic-btn.selected {
+    border-color: #4f46e5;
+    background: #eef2ff;
+    color: #4f46e5;
+    font-weight: 600;
+}
+
+.continue-btn {
+    width: 100%;
+    padding: 18px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.continue-btn:hover {
+    background: #4338ca;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4);
+}
+
 /* Header Styles */
 .header {
     background: white;
@@ -306,6 +393,14 @@ body {
         padding: 20px 10px;
     }
 
+    .demographics-container {
+        padding: 30px 20px;
+    }
+
+    .demographics-container h1 {
+        font-size: 1.75rem;
+    }
+
     .header h1 {
         font-size: 1.75rem;
     }
@@ -330,5 +425,14 @@ body {
     .rating-btn {
         padding: 12px 8px;
         font-size: 0.9rem;
+    }
+
+    .score-number {
+        font-size: 3rem;
+    }
+
+    .impact-level {
+        font-size: 1.2rem;
+        padding: 10px 20px;
     }
 }
